@@ -5,10 +5,9 @@ export const postPedido = async (req, res, next) => {
         console.log('===> Payload recibido en BFF:', JSON.stringify(req.body, null, 2));
 
         const idUsuario =
-        req.user?.email ||
         req.user?.sub ||
-        req.user?.id ||
         req.body?.idUsuario ||
+        req.user?.email ||
         req.body?.email ||
         req.body?.datosEnvio?.email ||
         'GUEST';
@@ -103,7 +102,7 @@ export const aprobarSagPedido = async (req, res, next) => {
 
 export const getPedidoPendienteUsuario = async (req, res, next) => {
     try {
-        const idUsuario = req.params.idUsuario || req.user?.email || req.user?.sub;
+        const idUsuario = req.params.idUsuario || req.user?.sub || req.user?.email;
         const idPedido = req.query?.idPedido || null;
         if (!idUsuario) {
         return res.status(400).json({ mensaje: 'ID de usuario requerido' });
@@ -135,7 +134,7 @@ export const iniciarPagoPorId = async (req, res, next) => {
 
 export const getPedidosPorUsuario = async (req, res, next) => {
     try {
-        const idUsuario = req.params.idUsuario || req.user?.email || req.user?.sub;
+        const idUsuario = req.params.idUsuario || req.user?.sub || req.user?.email;
         if (!idUsuario) {
         return res.status(400).json({ mensaje: 'ID de usuario requerido' });
         }
